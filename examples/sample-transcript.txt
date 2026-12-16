@@ -1,0 +1,5 @@
+Customer: Hi, I'd like to order a large latte
+Bot: Sure, what size would you like?
+Customer: Large, with oat milk please
+Bot: Got it. Anything else?
+Customer: No, that's all, thanks

@@ -1,0 +1,9 @@
+{
+  "turns": [
+    { "role": "user",  "text": "Hi, I'd like to order a large latte",  "ts": "2026-01-01T10:00:00.000Z" },
+    { "role": "agent", "text": "Sure, what size would you like?",       "ts": "2026-01-01T10:00:02.000Z" },
+    { "role": "user",  "text": "Large, with oat milk please",           "ts": "2026-01-01T10:00:09.000Z" },
+    { "role": "agent", "text": "Got it. Anything else?",                "ts": "2026-01-01T10:00:11.000Z" },
+    { "role": "user",  "text": "No, that's all, thanks",                "ts": "2026-01-01T10:00:16.000Z" }
+  ]
+}

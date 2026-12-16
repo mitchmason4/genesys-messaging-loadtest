@@ -8,7 +8,7 @@ The tool is deliberately agnostic to what the flow does. It never looks at the b
 it to. It counts a conversation as good if the channel accepted it and the bot replied, and as bad if there
 was an error, a rejected/closed connection, or no reply in time.
 
-Two scripts, one per channel type:
+Two scripts, one per channel type (`app.py` is a browser front end for both):
 
 | Channel | Script | How it talks to Genesys | Needs |
 |---|---|---|---|
@@ -17,7 +17,43 @@ Two scripts, one per channel type:
 
 Python 3.9+.
 
-## Quick start: Web Messaging
+## Easiest way: the config page
+
+```bash
+pip install -r requirements.txt     # only needed for Web Messaging
+python3 app.py
+```
+
+This opens a form in your browser (served from your own machine, `127.0.0.1` only). Enter the deployment
+ID, region and ramp settings, tick the acknowledgement box, and press **Start**. Progress streams on the
+page, and when the run finishes it links to a plain-English **HTML report**: the verdict, the rate where it
+first failed, charts, a step-by-step table, and an explanation of each error code. For Open Messaging, the
+page also asks for the OAuth client ID and secret; they are held in memory and passed to the test as
+environment variables, never written to disk.
+
+Every run (page or command line) also saves `report.html` next to its CSV/JSON in `ava-loadtest-results/`.
+
+## Replaying a transcript (multi-turn)
+
+Some limits depend on what the flow does on later turns (a data action, an AI call, a handoff). Upload a
+transcript on the config page, or pass `--transcript FILE` on the command line, and each test conversation
+replays the **customer's** turns from it: send one message, wait for the bot's reply, pause, send the next.
+The bot's lines in the file are ignored, since the live bot answers. Several files are used in rotation.
+
+Accepted formats: Genesys transcript JSON (`{"turns": [{"role": "user", "text": "..."}]}`), other JSON lists of
+turns, CSV with speaker and text columns, or text lines such as `Customer: ...` / `Bot: ...`. A file with no
+speaker labels is treated as one customer message per line. The page shows the customer turns it found so you
+can check them before running.
+
+Sample files to copy from: [examples/sample-transcript.txt](examples/sample-transcript.txt) and
+[examples/sample-transcript.json](examples/sample-transcript.json).
+
+The ramp is still in **conversations per minute**, but the report also shows messages sent and
+approximate messages per minute, and a table of **which turn** failures landed on, which points at the part of
+the flow that is limited. Pauses between turns default to 1 second (`--turn-delay`); `--recorded-timing` uses
+the gaps in the transcript's timestamps instead. Transcript replay is available for Web Messaging only.
+
+## Quick start: Web Messaging (command line)
 
 ```bash
 pip install -r requirements.txt
@@ -94,7 +130,8 @@ python3 webmsg_loadtest.py --deployment-id x --ws-url ws://127.0.0.1:8097/v1 \
 - Conversations end when the flow ends them (web sessions are closed by the client); watch for leftovers
   in the queue or in routing if your flow transfers to agents.
 - Other users and integrations in the org may see rate limits (429) while a test runs.
-- Every conversation sends one message (the first turn). Multi-turn load is not modelled.
+- Without a transcript every conversation sends one message; with one it replays all the customer turns (see above). The bot's replies are not judged unless you pass `--error-pattern` (for example `"error occurred"`), so a bot-side error message can be counted as a normal reply and the failure only shows up on the next turn.
+- Failed conversations keep their raw frames (first 100), and the report shows a timeline and the server's responses for each kind of failure.
 - The client machine can be the bottleneck at high rates; the Open Messaging script warns when its send
   lag grows. Run from a well-connected host for very high RPM.
 - The Open Messaging request body was built from public docs and has not been validated against every org

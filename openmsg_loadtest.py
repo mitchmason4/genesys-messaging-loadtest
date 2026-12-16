@@ -36,6 +36,8 @@ import urllib.parse
 import urllib.request
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from report import write_report  # noqa: E402
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DEFAULT_MESSAGES = [
@@ -414,6 +416,7 @@ def main():
 
     run = Run(a)
     run.token.get()
+    started = time.time()
     outdir = os.path.join(a.out_dir, time.strftime("run-%Y%m%d-%H%M%S"))
     os.makedirs(outdir, exist_ok=True)
     pending = []  # steps awaiting reply verdict: (step, rpm, last_send)
@@ -499,6 +502,10 @@ def main():
         json.dump({"args": {k: v for k, v in vars(a).items() if k not in ("client_secret", "messages")},
                    "first_failure": min(fails, key=lambda s: s["rpm"]) if fails else None,
                    "steps": run.results}, fh, indent=2, default=str)
+    write_report(os.path.join(outdir, "report.html"), "open",
+                 {k: v for k, v in vars(a).items() if k not in ("client_secret", "messages")},
+                 run.results, started)
+    print(f"Report : {os.path.join(outdir, 'report.html')}")
     return 0
 
 
