@@ -57,7 +57,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--mut);font-size:14px}.
 <fieldset><legend>Target</legend>
 <label for="channel">Channel</label>
 <select id="channel"><option value="web">Web Messaging (deployment)</option><option value="open">Open Messaging (integration)</option></select>
-<label for="target" id="targetLabel">Deployment ID</label><input id="target" placeholder="e.g. a0e46c1d-9d9d-41b1-a73e-197354e46c14" required>
+<label for="target" id="targetLabel">Deployment ID</label><input id="target" placeholder="e.g. 00000000-0000-0000-0000-000000000000" required>
 <label for="domain">Region</label>
 <input id="domain" list="regions" value="mypurecloud.com"><datalist id="regions"><option>mypurecloud.com</option><option>usw2.pure.cloud</option><option>mypurecloud.ie</option><option>mypurecloud.de</option><option>mypurecloud.com.au</option><option>mypurecloud.jp</option><option>cac1.pure.cloud</option><option>euw2.pure.cloud</option><option>aps1.pure.cloud</option><option>apne2.pure.cloud</option><option>sae1.pure.cloud</option><option>mec1.pure.cloud</option><option>euc2.pure.cloud</option></datalist>
 <p class="hint">The domain you sign in to Genesys Cloud on (<code>mypurecloud.com</code> is the US East region).</p>

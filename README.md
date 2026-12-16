@@ -138,3 +138,7 @@ python3 webmsg_loadtest.py --deployment-id x --ws-url ws://127.0.0.1:8097/v1 \
   configuration; check a low-RPM first run.
 - Only test systems you own or are authorized to load test. This is a diagnostics tool, not a stress tool
   for third-party services.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
