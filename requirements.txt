@@ -1,0 +1,2 @@
+# Only needed for webmsg_loadtest.py (Web Messaging). openmsg_loadtest.py is stdlib-only.
+websockets>=12.0
